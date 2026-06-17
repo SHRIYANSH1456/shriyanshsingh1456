@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Breakfast · 17 June 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+ 
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+ 
+:root{
+  --ink:#0C0C0F;
+  --cream:#F5F0E8;
+  --paper:#FDFAF4;
+  --gold:#C8922A;
+  --gold-light:#E8B84B;
+  --red:#C0392B;
+  --green:#1A7A4A;
+  --blue:#1A3A5C;
+  --steam:#E8E0D0;
+  --accent:#FF6B35;
+}
+ 
+body{background:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:default;}
+ 
+/* ════════════════════════════
+   SCREEN 1 — LANDING / CUP OF TEA
+════════════════════════════ */
+#screen-landing{
+  position:fixed;inset:0;z-index:1000;
+  background:radial-gradient(ellipse at 40% 60%, #1a1208 0%, #0C0C0F 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+#screen-landing.exit{opacity:0;transform:scale(1.06);pointer-events:none;}
+ 
+.landing-date{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;
+  color:rgba(200,146,42,0.6);text-transform:uppercase;margin-bottom:32px;
+}
+ 
+.cup-wrap{position:relative;width:200px;height:200px;margin-bottom:40px;}
+ 
+/* Cup SVG animation */
+.cup-svg{width:200px;height:200px;overflow:visible;}
+ 
+/* Steam particles */
+.steam-line{
+  stroke:#C8922A;stroke-width:2;fill:none;stroke-linecap:round;
+  animation:steam-rise 2.5s ease-in-out infinite;opacity:0;
+}
+.steam-line:nth-child(1){animation-delay:0s;}
+.steam-line:nth-child(2){animation-delay:0.5s;}
+.steam-line:nth-child(3){animation-delay:1s;}
+ 
+@keyframes steam-rise{
+  0%{opacity:0;transform:translateY(0) scaleX(1);}
+  30%{opacity:0.7;}
+  70%{opacity:0.4;transform:translateY(-30px) scaleX(1.3);}
+  100%{opacity:0;transform:translateY(-55px) scaleX(0.8);}
+}
+ 
+.landing-headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,54px);font-weight:900;
+  color:var(--cream);text-align:center;line-height:1.1;
+  margin-bottom:12px;
+}
+.landing-headline span{color:var(--gold);}
+ 
+.landing-sub{
+  font-size:15px;color:rgba(245,240,232,0.5);
+  text-align:center;margin-bottom:48px;letter-spacing:0.5px;
+}
+ 
+.start-btn{
+  position:relative;overflow:hidden;
+  background:var(--gold);border:none;border-radius:4px;
+  padding:18px 52px;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;
+  color:var(--ink);letter-spacing:2px;text-transform:uppercase;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 0 0 0 rgba(200,146,42,0.4);
+  animation:btn-pulse 2.5s ease-in-out infinite 2s;
+}
+.start-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.5s;
+}
+.start-btn:hover::after{transform:translateX(100%);}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,146,42,0.4);}
+@keyframes btn-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(200,146,42,0.4);}
+  50%{box-shadow:0 0 0 14px rgba(200,146,42,0);}
+}
+ 
+.ticker-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--gold);padding:10px 0;overflow:hidden;
+}
+.ticker-inner{display:flex;animation:tick 30s linear infinite;white-space:nowrap;}
+.ticker-inner span{padding:0 40px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--ink);}
+.tick-up::before{content:'▲ ';}
+.tick-dn::before{content:'▼ ';color:#7a0000;}
+ 
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+ 
+ 
+/* ════════════════════════════
+   SCREEN 2 — CINEMATIC INTRO / LOADING
+════════════════════════════ */
+#screen-intro{
+  position:fixed;inset:0;z-index:900;
+  background:var(--ink);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+}
+#screen-intro.active{display:flex;}
+#screen-intro.exit{animation:introExit 0.6s ease forwards;}
+@keyframes introExit{to{opacity:0;}}
+ 
+.intro-lines{display:flex;flex-direction:column;gap:24px;align-items:center;}
+.intro-line{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,3vw,32px);font-weight:700;
+  color:var(--cream);opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;text-align:center;
+}
+.intro-line.show{opacity:1;transform:translateY(0);}
+.intro-line .hi{color:var(--gold);}
+.intro-line .lo{color:var(--red);}
+ 
+.intro-line-num{
+  font-family:'Space Mono',monospace;font-size:13px;
+  color:rgba(200,146,42,0.5);letter-spacing:3px;
+}
+ 
+.intro-progress{
+  position:absolute;bottom:60px;
+  width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;
+}
+.intro-progress-fill{
+  height:100%;background:var(--gold);border-radius:1px;width:0%;
+  transition:width 0.2s linear;
+}
+ 
+ 
+/* ════════════════════════════
+   SCREEN 3 — INTERACTIVE MINDMAP HUB
+════════════════════════════ */
+#screen-hub{
+  display:none;min-height:100vh;
+  background:radial-gradient(ellipse at 50% 40%, #111830 0%, #08080F 70%);
+  position:relative;overflow:hidden;
+}
+#screen-hub.active{display:block;}
+ 
+/* Floating grid bg */
+#screen-hub::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(200,146,42,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,146,42,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridFloat 20s linear infinite;
+}
+@keyframes gridFloat{0%{transform:translateY(0)}100%{transform:translateY(60px)}}
+ 
+.hub-header{
+  padding:40px 60px 20px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  position:relative;z-index:10;
+}
+ 
+.hub-brand{
+  font-family:'Playfair Display',serif;
+  font-size:13px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;
+}
+.hub-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,48px);font-weight:900;color:var(--cream);
+  line-height:1;margin:6px 0;
+}
+.hub-date{font-family:'Space Mono',monospace;font-size:12px;color:rgba(245,240,232,0.4);letter-spacing:2px;}
+ 
+.hub-mood{
+  text-align:right;
+}
+.mood-score-big{
+  font-family:'Space Mono',monospace;font-size:52px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.mood-label-big{font-size:13px;color:rgba(245,240,232,0.5);letter-spacing:2px;text-transform:uppercase;}
+ 
+/* ─── MINDMAP SVG ─── */
+.mindmap-container{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 40px 30px;position:relative;z-index:10;
+}
+ 
+.hub-svg{width:100%;max-width:1100px;height:660px;cursor:pointer;}
+ 
+/* Node groups */
+.hub-node{transition:filter 0.3s;}
+.hub-node:hover{filter:brightness(1.4) drop-shadow(0 0 18px currentColor);}
+.hub-node rect,.hub-node ellipse{transition:all 0.3s;}
+ 
+/* Continuous glow pulse on each node */
+@keyframes nodeGoldPulse{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(200,146,42,0.5)) drop-shadow(0 0 10px rgba(200,146,42,0.2));}
+  50%{filter:drop-shadow(0 0 16px rgba(200,146,42,1)) drop-shadow(0 0 32px rgba(200,146,42,0.6)) drop-shadow(0 0 60px rgba(200,146,42,0.3));}
+}
+@keyframes nodeGreenPulse{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(26,122,74,0.5)) drop-shadow(0 0 10px rgba(26,122,74,0.2));}
+  50%{filter:drop-shadow(0 0 16px rgba(94,219,151,1)) drop-shadow(0 0 32px rgba(26,122,74,0.7)) drop-shadow(0 0 60px rgba(26,122,74,0.3));}
+}
+@keyframes nodeBluePulse{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(26,58,92,0.5)) drop-shadow(0 0 10px rgba(74,144,217,0.2));}
+  50%{filter:drop-shadow(0 0 16px rgba(74,144,217,1)) drop-shadow(0 0 32px rgba(74,144,217,0.7)) drop-shadow(0 0 60px rgba(74,144,217,0.3));}
+}
+@keyframes nodePurplePulse{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(155,89,182,0.5)) drop-shadow(0 0 10px rgba(155,89,182,0.2));}
+  50%{filter:drop-shadow(0 0 16px rgba(191,95,255,1)) drop-shadow(0 0 32px rgba(155,89,182,0.7)) drop-shadow(0 0 60px rgba(155,89,182,0.3));}
+}
+@keyframes nodeRedPulse{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(192,57,43,0.5)) drop-shadow(0 0 10px rgba(192,57,43,0.2));}
+  50%{filter:drop-shadow(0 0 16px rgba(255,80,70,1)) drop-shadow(0 0 32px rgba(192,57,43,0.7)) drop-shadow(0 0 60px rgba(192,57,43,0.3));}
+}
+#node-overview{animation:nodeGoldPulse 2.8s ease-in-out infinite;}
+#node-crude{animation:nodeGoldPulse 3.2s ease-in-out infinite 0.3s;}
+#node-iran{animation:nodeGreenPulse 3.0s ease-in-out infinite 0.6s;}
+#node-dow{animation:nodeBluePulse 2.9s ease-in-out infinite 0.9s;}
+#node-fed{animation:nodePurplePulse 3.1s ease-in-out infinite 0.2s;}
+#node-g7{animation:nodeGoldPulse 3.3s ease-in-out infinite 1.1s;}
+#node-metals{animation:nodeGoldPulse 2.7s ease-in-out infinite 0.5s;}
+#node-fii{animation:nodeRedPulse 3.0s ease-in-out infinite 0.8s;}
+#node-levels{animation:nodeBluePulse 3.2s ease-in-out infinite 1.4s;}
+ 
+.hub-instruction{
+  text-align:center;font-size:14px;
+  color:#FFFFFF;letter-spacing:3px;
+  font-family:'Space Mono',monospace;margin-bottom:24px;
+  position:relative;z-index:10;
+  font-weight:700;
+  animation:instGlow 2.4s ease-in-out infinite;
+  text-shadow:0 0 8px rgba(200,146,42,0.6),0 0 20px rgba(200,146,42,0.3);
+}
+@keyframes instGlow{
+  0%,100%{opacity:0.55;text-shadow:0 0 6px rgba(200,146,42,0.4),0 0 14px rgba(200,146,42,0.2);}
+  50%{opacity:1;text-shadow:0 0 14px rgba(200,146,42,1),0 0 30px rgba(200,146,42,0.6),0 0 50px rgba(200,146,42,0.3);}
+}
+ 
+ 
+/* ════════════════════════════
+   PANEL OVERLAY — when node clicked
+════════════════════════════ */
+#panel-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(8,8,15,0.85);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+}
+#panel-overlay.active{display:flex;animation:fadeIn 0.35s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+ 
+.panel-box{
+  background:var(--paper);border-radius:0;
+  width:min(720px,94vw);max-height:85vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  position:relative;
+  box-shadow:0 30px 100px rgba(0,0,0,0.8);
+  animation:panelSlide 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes panelSlide{from{transform:translateY(30px) scale(0.96);opacity:0}to{transform:none;opacity:1}}
+ 
+.panel-stripe{height:6px;width:100%;}
+ 
+.panel-head{
+  padding:28px 32px 20px;border-bottom:1px solid rgba(0,0,0,0.08);
+  background:var(--paper);
+}
+.panel-eyebrow{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.panel-title{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:900;color:var(--ink);line-height:1.1;
+}
+.panel-close{
+  position:absolute;top:20px;right:20px;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--ink);color:var(--cream);
+  border:none;cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.2s;
+}
+.panel-close:hover{transform:rotate(90deg);}
+ 
+.panel-body{padding:24px 32px;overflow-y:auto;flex:1;}
+ 
+/* Panel content blocks */
+.stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;
+}
+.stat-box{
+  padding:16px;border:1px solid rgba(0,0,0,0.1);
+  background:rgba(0,0,0,0.03);
+}
+.stat-box-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(12,12,15,0.4);margin-bottom:4px;}
+.stat-box-val{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--ink);}
+.stat-box-chg{font-size:12px;margin-top:2px;}
+.chg-up{color:var(--green);}
+.chg-dn{color:var(--red);}
+.chg-ne{color:var(--blue);}
+ 
+.panel-text{font-size:15px;line-height:1.7;color:var(--ink);margin-bottom:16px;}
+.panel-text strong{color:var(--gold);}
+ 
+.strategy-block{
+  background:var(--ink);color:var(--cream);
+  padding:20px 24px;margin-top:16px;
+}
+.strategy-block-title{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;
+  color:var(--gold);margin-bottom:14px;text-transform:uppercase;
+}
+.strat-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);
+  font-size:13px;
+}
+.strat-row:last-child{border-bottom:none;}
+.strat-key{color:rgba(245,240,232,0.5);}
+.strat-val{font-family:'Space Mono',monospace;font-weight:700;}
+ 
+.news-list{list-style:none;}
+.news-list li{
+  padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.07);
+  font-size:14px;line-height:1.5;color:var(--ink);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.news-list li:last-child{border-bottom:none;}
+.news-bullet{
+  width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px;
+}
+ 
+.quote-block{
+  border-left:3px solid var(--gold);padding:16px 20px;
+  background:rgba(200,146,42,0.05);margin:16px 0;
+  font-size:15px;line-height:1.7;font-style:italic;color:var(--ink);
+}
+ 
+/* Sparkline in panel */
+.spark-row{display:flex;gap:8px;align-items:center;margin:12px 0;}
+.spark-label{font-size:12px;color:rgba(12,12,15,0.5);width:100px;flex-shrink:0;}
+.spark-bar-track{flex:1;height:6px;background:rgba(0,0,0,0.08);border-radius:3px;overflow:hidden;}
+.spark-bar-fill{height:100%;border-radius:3px;}
+ 
+/* Level bars */
+.level-vis{margin:16px 0;}
+.level-row-vis{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.level-tag{font-family:'Space Mono',monospace;font-size:10px;width:90px;color:rgba(12,12,15,0.5);flex-shrink:0;}
+.level-line{flex:1;height:3px;border-radius:2px;}
+.level-num{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;width:80px;text-align:right;}
+ 
+ 
+/* ════════════════════════════
+   TRENDING IMAGES STRIP
+════════════════════════════ */
+.trending-section{
+  position:relative;z-index:10;
+  padding:0 60px 50px;
+}
+.trending-title{
+  font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:4px;
+  color:#FFFFFF;text-transform:uppercase;margin-bottom:20px;
+  text-shadow:0 0 12px rgba(200,146,42,0.8);
+  animation:titlePulse 3s ease-in-out infinite;
+}
+@keyframes titlePulse{
+  0%,100%{text-shadow:0 0 6px rgba(200,146,42,0.5);}
+  50%{text-shadow:0 0 18px rgba(200,146,42,1),0 0 36px rgba(200,146,42,0.5);}
+}
+ 
+.trending-strip{
+  display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;
+  scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,0.05);
+}
+.trending-strip::-webkit-scrollbar{height:4px;}
+.trending-strip::-webkit-scrollbar-track{background:rgba(255,255,255,0.05);}
+.trending-strip::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+ 
+/* ── TREND CARD BASE ── */
+.trend-card{
+  flex-shrink:0;width:240px;
+  background:rgba(12,12,15,0.95);
+  border-radius:4px;overflow:hidden;cursor:pointer;
+  position:relative;
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.trend-card::before{
+  content:'';position:absolute;inset:0;
+  border-radius:4px;
+  border:1px solid transparent;
+  transition:border-color 0.3s,box-shadow 0.3s;
+  pointer-events:none;z-index:2;
+}
+.trend-card:hover{transform:translateY(-6px) scale(1.02);}
+ 
+/* Per-card glow colours on hover & idle pulse */
+.tc-red::before{border-color:rgba(192,57,43,0.5);}
+.tc-red{animation:cardGlowRed 3s ease-in-out infinite;}
+@keyframes cardGlowRed{
+  0%,100%{box-shadow:0 0 6px rgba(192,57,43,0.2),0 0 0 1px rgba(192,57,43,0.15);}
+  50%{box-shadow:0 0 22px rgba(192,57,43,0.7),0 0 0 1px rgba(192,57,43,0.5),0 0 50px rgba(192,57,43,0.2);}
+}
+.tc-green::before{border-color:rgba(26,122,74,0.5);}
+.tc-green{animation:cardGlowGreen 3.2s ease-in-out infinite 0.4s;}
+@keyframes cardGlowGreen{
+  0%,100%{box-shadow:0 0 6px rgba(26,122,74,0.2),0 0 0 1px rgba(26,122,74,0.15);}
+  50%{box-shadow:0 0 22px rgba(26,122,74,0.7),0 0 0 1px rgba(26,122,74,0.5),0 0 50px rgba(26,122,74,0.2);}
+}
+.tc-gold::before{border-color:rgba(200,146,42,0.5);}
+.tc-gold{animation:cardGlowGold 2.8s ease-in-out infinite 0.8s;}
+@keyframes cardGlowGold{
+  0%,100%{box-shadow:0 0 6px rgba(200,146,42,0.2),0 0 0 1px rgba(200,146,42,0.15);}
+  50%{box-shadow:0 0 22px rgba(200,146,42,0.8),0 0 0 1px rgba(200,146,42,0.6),0 0 50px rgba(200,146,42,0.25);}
+}
+.tc-silver::before{border-color:rgba(160,160,192,0.4);}
+.tc-silver{animation:cardGlowSilver 3.4s ease-in-out infinite 0.2s;}
+@keyframes cardGlowSilver{
+  0%,100%{box-shadow:0 0 6px rgba(160,160,200,0.15),0 0 0 1px rgba(160,160,200,0.1);}
+  50%{box-shadow:0 0 20px rgba(200,200,255,0.6),0 0 0 1px rgba(200,200,255,0.4),0 0 45px rgba(200,200,255,0.15);}
+}
+.tc-purple::before{border-color:rgba(155,89,182,0.4);}
+.tc-purple{animation:cardGlowPurple 3.1s ease-in-out infinite 1s;}
+@keyframes cardGlowPurple{
+  0%,100%{box-shadow:0 0 6px rgba(155,89,182,0.2),0 0 0 1px rgba(155,89,182,0.15);}
+  50%{box-shadow:0 0 22px rgba(191,95,255,0.7),0 0 0 1px rgba(191,95,255,0.5),0 0 50px rgba(191,95,255,0.2);}
+}
+ 
+/* ── CHART AREA ── */
+.trend-chart{
+  width:100%;height:150px;position:relative;overflow:hidden;
+}
+/* Glowing grid overlay */
+.trend-chart::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:30px 25px;
+  pointer-events:none;
+}
+ 
+/* ── TREND INFO ── */
+.trend-info{padding:14px 16px 16px;position:relative;z-index:1;}
+.trend-tag{
+  font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:7px;display:inline-block;padding:3px 8px;border-radius:2px;
+}
+.trend-head{
+  font-size:13px;font-weight:600;color:#FFFFFF;
+  line-height:1.4;margin-bottom:6px;
+}
+.trend-num{
+  font-family:'Space Mono',monospace;font-size:16px;font-weight:700;
+  display:flex;align-items:center;gap:6px;
+}
+ 
+/* ── LIVE DOT on each card ── */
+.live-pip{
+  width:7px;height:7px;border-radius:50%;
+  display:inline-block;flex-shrink:0;
+  animation:pipPulse 1.5s ease-in-out infinite;
+}
+@keyframes pipPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(1.5);}}
+ 
+/* ── ANIMATED LINE CHART ── */
+.chart-line-svg{position:absolute;inset:0;width:100%;height:100%;}
+ 
+/* Animated stroke draw-on */
+.line-draw{
+  stroke-dasharray:400;
+  stroke-dashoffset:400;
+  animation:drawLine 1.8s ease forwards;
+}
+@keyframes drawLine{to{stroke-dashoffset:0;}}
+ 
+/* Animated glow flicker on line */
+.line-glow{animation:lineFlicker 2.5s ease-in-out infinite 2s;}
+@keyframes lineFlicker{
+  0%,100%{filter:drop-shadow(0 0 2px currentColor);}
+  50%{filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);}
+}
+ 
+/* ── ANIMATED BAR CHART ── */
+.chart-bars{
+  position:absolute;bottom:0;left:0;right:0;height:100%;
+  display:flex;align-items:flex-end;gap:4px;padding:10px 10px 0;
+}
+.chart-bar{
+  flex:1;border-radius:3px 3px 0 0;
+  transform:scaleY(0);transform-origin:bottom;
+  animation:barGrow 0.5s ease forwards;
+}
+@keyframes barGrow{to{transform:scaleY(1);}}
+ 
+/* Bar shimmer sweep */
+.chart-bar::after{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0.3) 0%,transparent 40%);
+  border-radius:inherit;
+}
+ 
+/* ── CANDLESTICK CHART ── */
+.chart-candle{
+  position:absolute;bottom:0;left:0;right:0;height:100%;
+  display:flex;align-items:center;justify-content:space-around;padding:12px 8px;
+}
+.candle{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  flex:1;animation:candleIn 0.4s ease backwards;
+}
+.candle:nth-child(1){animation-delay:0.0s;}
+.candle:nth-child(2){animation-delay:0.1s;}
+.candle:nth-child(3){animation-delay:0.2s;}
+.candle:nth-child(4){animation-delay:0.3s;}
+.candle:nth-child(5){animation-delay:0.4s;}
+@keyframes candleIn{from{opacity:0;transform:scaleY(0.3);}to{opacity:1;transform:none;}}
+.candle-wick{width:1.5px;background:rgba(255,255,255,0.4);}
+.candle-body{width:65%;border-radius:2px;position:relative;overflow:hidden;}
+.candle-body::after{content:'';position:absolute;top:0;left:0;right:0;height:35%;background:rgba(255,255,255,0.2);}
+ 
+/* ════════════════════════════
+   QUIZ SECTION
+════════════════════════════ */
+.quiz-section{
+  position:relative;z-index:10;
+  padding:0 60px 80px;
+}
+.quiz-card{
+  background:rgba(200,146,42,0.06);
+  border:1px solid rgba(200,146,42,0.2);
+  padding:40px;
+}
+.quiz-hd{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:900;color:var(--cream);margin-bottom:6px;
+}
+.quiz-sub{font-size:13px;color:rgba(245,240,232,0.4);margin-bottom:28px;letter-spacing:1px;}
+ 
+.q-prog{height:2px;background:rgba(255,255,255,0.08);margin-bottom:28px;}
+.q-prog-fill{height:100%;background:var(--gold);transition:width 0.4s ease;}
+ 
+.q-q{font-size:17px;font-weight:600;color:var(--cream);line-height:1.5;margin-bottom:20px;}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.q-opt{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+  border-radius:2px;padding:14px 16px;cursor:pointer;
+  font-size:14px;color:var(--cream);text-align:left;
+  transition:all 0.2s;font-family:'Space Grotesk',sans-serif;
+}
+.q-opt:hover{background:rgba(200,146,42,0.1);border-color:rgba(200,146,42,0.4);}
+.q-opt.ok{background:rgba(26,122,74,0.2);border-color:#1A7A4A;color:#5edb97;}
+.q-opt.no{background:rgba(192,57,43,0.2);border-color:#C0392B;color:#ff8070;}
+.q-opt:disabled{cursor:default;}
+ 
+.q-fb{font-size:13px;padding:12px 16px;margin-bottom:14px;display:none;line-height:1.6;}
+.q-fb.ok{background:rgba(26,122,74,0.1);border-left:3px solid #1A7A4A;color:#5edb97;}
+.q-fb.no{background:rgba(192,57,43,0.1);border-left:3px solid #C0392B;color:#ff8070;}
+ 
+.q-foot{display:flex;justify-content:space-between;align-items:center;}
+.q-sc{font-family:'Space Mono',monospace;font-size:14px;color:var(--gold);}
+.q-next{
+  background:var(--gold);border:none;padding:12px 28px;
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;
+  color:var(--ink);cursor:pointer;letter-spacing:1px;text-transform:uppercase;
+  transition:all 0.2s;display:none;
+}
+.q-next:hover{background:var(--gold-light);}
+ 
+.q-end{display:none;text-align:center;padding:20px 0;position:relative;overflow:hidden;}
+.q-end-congrats{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,6vw,72px);font-weight:900;
+  background:linear-gradient(135deg,#FFD700,#C8922A,#FFD700);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200% auto;
+  animation:shimmerText 2s linear infinite;
+  margin-bottom:6px;line-height:1;
+}
+@keyframes shimmerText{0%{background-position:0% center}100%{background-position:200% center}}
+.q-end-sc{
+  font-family:'Space Mono',monospace;font-size:90px;font-weight:700;
+  color:var(--gold);line-height:1;
+  animation:scaleIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  display:inline-block;
+}
+@keyframes scaleIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.q-end-lb{font-size:16px;color:rgba(245,240,232,0.5);margin:8px 0 16px;letter-spacing:3px;text-transform:uppercase;}
+.q-outstanding{
+  font-size:22px;font-weight:700;color:#FFFFFF;
+  background:linear-gradient(135deg,rgba(200,146,42,0.2),rgba(200,146,42,0.05));
+  border:1px solid rgba(200,146,42,0.4);
+  padding:16px 28px;margin:12px 0 20px;
+  letter-spacing:1px;
+  animation:outstandingGlow 2s ease-in-out infinite;
+}
+@keyframes outstandingGlow{
+  0%,100%{box-shadow:0 0 10px rgba(200,146,42,0.3),inset 0 0 10px rgba(200,146,42,0.05);}
+  50%{box-shadow:0 0 30px rgba(200,146,42,0.7),inset 0 0 20px rgba(200,146,42,0.15);}
+}
+.q-end-msg{font-size:15px;color:rgba(245,240,232,0.6);margin-bottom:28px;line-height:1.7;}
+.confetti-wrap{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;}
+.confetti-piece{
+  position:absolute;top:-10px;width:10px;height:10px;
+  border-radius:2px;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(500px) rotate(720deg);opacity:0;}
+}
+.q-restart{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);padding:13px 36px;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;transition:all 0.2s;
+}
+.q-restart:hover{background:var(--gold);color:var(--ink);}
+ 
+/* scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+</style>
+</head>
+<body>
+ 
+<!-- ══════════════════════════════════════
+     SCREEN 1 · LANDING
+══════════════════════════════════════ -->
+<div id="screen-landing">
+ 
+  <div class="landing-date">Wednesday · 17 June 2026 · 08:00 IST</div>
+ 
+  <!-- Animated Tea Cup -->
+  <div class="cup-wrap">
+    <svg class="cup-svg" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="teaGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8B4513"/>
+          <stop offset="100%" stop-color="#5C2D00"/>
+        </radialGradient>
+        <radialGradient id="cupGrad" cx="50%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FDFAF4"/>
+          <stop offset="100%" stop-color="#E8E0D0"/>
+        </radialGradient>
+      </defs>
+ 
+      <!-- Steam lines -->
+      <g transform="translate(80,60)">
+        <path class="steam-line" d="M0,0 Q-8,-12 0,-24 Q8,-36 0,-48" style="animation-delay:0s"/>
+        <path class="steam-line" d="M20,0 Q28,-12 20,-24 Q12,-36 20,-48" style="animation-delay:0.7s"/>
+        <path class="steam-line" d="M40,0 Q32,-12 40,-24 Q48,-36 40,-48" style="animation-delay:0.35s"/>
+      </g>
+ 
+      <!-- Saucer -->
+      <ellipse cx="100" cy="170" rx="70" ry="12" fill="#D4C5A9" opacity="0.6"/>
+ 
+      <!-- Cup body -->
+      <path d="M 50 95 Q 48 155 100 162 Q 152 155 150 95 Z" fill="url(#cupGrad)" stroke="#C8B89A" stroke-width="1.5"/>
+      
+      <!-- Tea liquid -->
+      <path d="M 55 115 Q 53 152 100 158 Q 147 152 145 115 Z" fill="url(#teaGrad)" opacity="0.9"/>
+      
+      <!-- Rim ellipse -->
+      <ellipse cx="100" cy="95" rx="50" ry="14" fill="#EDE5D5" stroke="#C8B89A" stroke-width="1.5"/>
+      
+      <!-- Tea surface in rim -->
+      <ellipse cx="100" cy="95" rx="44" ry="11" fill="#7B3F00" opacity="0.5"/>
+      
+      <!-- Handle -->
+      <path d="M 148 108 Q 175 108 175 128 Q 175 148 148 148" fill="none" stroke="#C8B89A" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 148 110 Q 170 110 170 128 Q 170 146 148 146" fill="none" stroke="#EDE5D5" stroke-width="4" stroke-linecap="round"/>
+ 
+      <!-- Gold ring on cup -->
+      <path d="M 50 105 Q 100 119 150 105" fill="none" stroke="#C8922A" stroke-width="1.5" opacity="0.6"/>
+ 
+      <!-- Subtle shine -->
+      <path d="M 62 100 Q 70 95 80 98" fill="none" stroke="white" stroke-width="2" opacity="0.3" stroke-linecap="round"/>
+    </svg>
+  </div>
+ 
+  <div class="landing-headline">Good Morning.<br><span>The market awaits.</span></div>
+  <div class="landing-sub">Your cup is ready. Today's brief takes 3 minutes.</div>
+ 
+  <button class="start-btn" onclick="startJourney()">☕ Begin Your Briefing</button>
+ 
+  <!-- Ticker at bottom -->
+  <div class="ticker-strip">
+    <div class="ticker-inner">
+      <span class="tick-up">NIFTY 24,050</span>
+      <span class="tick-up">DOW 52,000+ ALL-TIME HIGH</span>
+      <span class="tick-dn">BRENT &lt;$80 · 3.5-MONTH LOW</span>
+      <span class="tick-up">GOLD ₹1,53,000</span>
+      <span class="tick-dn">SILVER −₹13,500</span>
+      <span class="tick-dn">FII −₹693 CR SELLER</span>
+      <span>MODI–TRUMP G7 · 6:15 PM IST</span>
+      <span>US FED DECISION TONIGHT</span>
+      <span class="tick-dn">DOLLAR INDEX &lt;100 · 7TH DAY</span>
+      <span class="tick-up">BANK NIFTY 57,600</span>
+      <!-- dup -->
+      <span class="tick-up">NIFTY 24,050</span>
+      <span class="tick-up">DOW 52,000+ ALL-TIME HIGH</span>
+      <span class="tick-dn">BRENT &lt;$80 · 3.5-MONTH LOW</span>
+      <span class="tick-up">GOLD ₹1,53,000</span>
+      <span class="tick-dn">SILVER −₹13,500</span>
+      <span class="tick-dn">FII −₹693 CR</span>
+      <span>MODI–TRUMP G7 · 6:15 PM</span>
+      <span>US FED TONIGHT</span>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- ══════════════════════════════════════
+     SCREEN 2 · CINEMATIC INTRO
+══════════════════════════════════════ -->
+<div id="screen-intro">
+  <div class="intro-lines">
+    <div class="intro-line intro-line-num" id="il0">17 JUNE 2026 · POWER BREAKFAST</div>
+    <div class="intro-line" id="il1">Crude oil just broke <span class="lo">below $80</span></div>
+    <div class="intro-line" id="il2">The Dow hit <span class="hi">52,000 for the first time</span></div>
+    <div class="intro-line" id="il3">Modi and Trump meet tonight at <span class="hi">the G7</span></div>
+    <div class="intro-line" id="il4">The Fed decides rates <span class="hi">in a few hours</span></div>
+    <div class="intro-line" style="margin-top:20px;font-size:clamp(14px,2vw,20px);opacity:0" id="il5">
+      Here's everything that matters. Click any node to dive in.
+    </div>
+  </div>
+  <div class="intro-progress">
+    <div class="intro-progress-fill" id="introProg"></div>
+  </div>
+</div>
+ 
+ 
+<!-- ══════════════════════════════════════
+     SCREEN 3 · INTERACTIVE HUB
+══════════════════════════════════════ -->
+<div id="screen-hub">
+ 
+  <div class="hub-header">
+    <div>
+      <div class="hub-brand">⚡ Zee Business · Power Breakfast</div>
+      <div class="hub-title">Market<br>Intelligence</div>
+      <div class="hub-date">Wednesday · 17 June 2026</div>
+    </div>
+    <div class="hub-mood">
+      <div class="mood-score-big">72</div>
+      <div class="mood-label-big">Optimism</div>
+      <div style="font-size:11px;color:rgba(200,146,42,0.5);margin-top:4px;font-family:'Space Mono',monospace">OUT OF 100</div>
+    </div>
+  </div>
+ 
+  <div class="hub-instruction">▸ TAP ANY NODE TO EXPLORE · SCROLL DOWN FOR TRENDING & QUIZ</div>
+ 
+  <!-- ─── INTERACTIVE MINDMAP ─── -->
+  <div class="mindmap-container">
+    <svg class="hub-svg" viewBox="0 0 860 500" id="hubSvg">
+      <defs>
+        <!-- Glow filters -->
+        <filter id="fGold"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="fGreen"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="fRed"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="fBlue"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="fPurple"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ 
+        <marker id="marr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="rgba(255,255,255,0.2)"/>
+        </marker>
+      </defs>
+ 
+      <!-- ── CONNECTOR LINES ── -->
+      <!-- Center to Crude -->
+      <line x1="430" y1="240" x2="250" y2="140" stroke="#C8922A" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to Iran Deal -->
+      <line x1="430" y1="240" x2="170" y2="270" stroke="#1A7A4A" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to Dow ATH -->
+      <line x1="430" y1="240" x2="230" y2="390" stroke="#1A3A5C" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to Fed -->
+      <line x1="430" y1="240" x2="430" y2="90" stroke="#9B59B6" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to Modi-Trump -->
+      <line x1="430" y1="240" x2="630" y2="110" stroke="#C8922A" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to Gold/Silver -->
+      <line x1="430" y1="240" x2="680" y2="250" stroke="#C8922A" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to FII/DII -->
+      <line x1="430" y1="240" x2="630" y2="390" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+      <!-- Center to Levels -->
+      <line x1="430" y1="240" x2="430" y2="420" stroke="#1A3A5C" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5" marker-end="url(#marr)"/>
+ 
+      <!-- ── CENTER NODE ── -->
+      <g class="hub-node" id="node-overview" onclick="openPanel('overview')" style="cursor:pointer">
+        <ellipse cx="430" cy="240" rx="88" ry="46" fill="#0C0C0F" stroke="#C8922A" stroke-width="2.5" filter="url(#fGold)"/>
+        <text x="430" y="233" fill="#C8922A" font-size="13" font-weight="700" font-family="Space Grotesk" text-anchor="middle">NIFTY 50</text>
+        <text x="430" y="250" fill="#E8B84B" font-size="16" font-weight="700" font-family="Space Mono" text-anchor="middle">24,050</text>
+        <text x="430" y="264" fill="#FFFFFF" font-size="10" font-family="Space Mono" text-anchor="middle" font-weight="700">▲ TAP FOR OVERVIEW</text>
+        <!-- Pulsing ring -->
+        <ellipse cx="430" cy="240" rx="88" ry="46" fill="none" stroke="#C8922A" stroke-width="1" opacity="0.4">
+          <animate attributeName="rx" values="88;100;88" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="ry" values="46;52;46" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+      </g>
+ 
+      <!-- ── CRUDE NODE ── -->
+      <g class="hub-node" id="node-crude" onclick="openPanel('crude')" style="cursor:pointer">
+        <rect x="175" y="104" width="148" height="72" rx="4" fill="#1A0A00" stroke="#C8922A" stroke-width="1.8" filter="url(#fGold)"/>
+        <text x="249" y="126" fill="#C8922A" font-size="20" text-anchor="middle">🛢</text>
+        <text x="249" y="146" fill="#E8B84B" font-size="12" font-weight="700" font-family="Space Grotesk" text-anchor="middle">BRENT CRUDE</text>
+        <text x="249" y="163" fill="#C0392B" font-size="14" font-weight="700" font-family="Space Mono" text-anchor="middle">&lt;$80 ▼5%</text>
+      </g>
+ 
+      <!-- ── IRAN DEAL NODE ── -->
+      <g class="hub-node" id="node-iran" onclick="openPanel('iran')" style="cursor:pointer">
+        <rect x="88" y="234" width="148" height="72" rx="4" fill="#071A10" stroke="#1A7A4A" stroke-width="1.8" filter="url(#fGreen)"/>
+        <text x="162" y="256" fill="#1A7A4A" font-size="20" text-anchor="middle">🕊</text>
+        <text x="162" y="276" fill="#5edb97" font-size="12" font-weight="700" font-family="Space Grotesk" text-anchor="middle">IRAN DEAL</text>
+        <text x="162" y="293" fill="#FFFFFF" font-size="11" font-family="Space Mono" text-anchor="middle">SIGNING GENEVA</text>
+      </g>
+ 
+      <!-- ── DOW ATH NODE ── -->
+      <g class="hub-node" id="node-dow" onclick="openPanel('dow')" style="cursor:pointer">
+        <rect x="150" y="354" width="158" height="72" rx="4" fill="#071520" stroke="#1A3A5C" stroke-width="1.8" filter="url(#fBlue)"/>
+        <text x="229" y="376" fill="#4A90D9" font-size="20" text-anchor="middle">🇺🇸</text>
+        <text x="229" y="396" fill="#7FB8E8" font-size="11" font-weight="700" font-family="Space Grotesk" text-anchor="middle">DOW 52,000+</text>
+        <text x="229" y="413" fill="#4A90D9" font-size="13" font-weight="700" font-family="Space Mono" text-anchor="middle">ALL-TIME HIGH</text>
+      </g>
+ 
+      <!-- ── US FED NODE ── -->
+      <g class="hub-node" id="node-fed" onclick="openPanel('fed')" style="cursor:pointer">
+        <rect x="360" y="26" width="140" height="68" rx="4" fill="#150A20" stroke="#9B59B6" stroke-width="1.8" filter="url(#fPurple)"/>
+        <text x="430" y="48" fill="#BF5FFF" font-size="20" text-anchor="middle">🏛</text>
+        <text x="430" y="67" fill="#D4A0FF" font-size="11" font-weight="700" font-family="Space Grotesk" text-anchor="middle">US FED DECISION</text>
+        <text x="430" y="84" fill="#FFFFFF" font-size="11" font-family="Space Mono" text-anchor="middle">TONIGHT · PAUSE EXP.</text>
+      </g>
+ 
+      <!-- ── MODI-TRUMP NODE ── -->
+      <g class="hub-node" id="node-g7" onclick="openPanel('g7')" style="cursor:pointer">
+        <rect x="548" y="74" width="158" height="72" rx="4" fill="#1A1200" stroke="#C8922A" stroke-width="1.8" filter="url(#fGold)"/>
+        <text x="627" y="96" fill="#C8922A" font-size="20" text-anchor="middle">🤝</text>
+        <text x="627" y="116" fill="#E8B84B" font-size="11" font-weight="700" font-family="Space Grotesk" text-anchor="middle">MODI · TRUMP</text>
+        <text x="627" y="133" fill="#FFFFFF" font-size="11" font-family="Space Mono" text-anchor="middle">G7 · 6:15 PM IST</text>
+      </g>
+ 
+      <!-- ── GOLD/SILVER NODE ── -->
+      <g class="hub-node" id="node-metals" onclick="openPanel('metals')" style="cursor:pointer">
+        <rect x="612" y="214" width="148" height="72" rx="4" fill="#1A1200" stroke="#C8922A" stroke-width="1.8" filter="url(#fGold)"/>
+        <text x="686" y="236" fill="#C8922A" font-size="20" text-anchor="middle">✨</text>
+        <text x="686" y="256" fill="#E8B84B" font-size="11" font-weight="700" font-family="Space Grotesk" text-anchor="middle">GOLD · SILVER</text>
+        <text x="686" y="273" fill="#FFFFFF" font-size="11" font-family="Space Mono" text-anchor="middle">₹1,53,000 · ₹2,50,000</text>
+      </g>
+ 
+      <!-- ── FII/DII NODE ── -->
+      <g class="hub-node" id="node-fii" onclick="openPanel('fii')" style="cursor:pointer">
+        <rect x="548" y="354" width="158" height="72" rx="4" fill="#1A0710" stroke="#C0392B" stroke-width="1.8" filter="url(#fRed)"/>
+        <text x="627" y="376" fill="#C0392B" font-size="20" text-anchor="middle">⚠️</text>
+        <text x="627" y="396" fill="#ff8070" font-size="11" font-weight="700" font-family="Space Grotesk" text-anchor="middle">FII · DII FLOWS</text>
+        <text x="627" y="413" fill="#FFFFFF" font-size="11" font-family="Space Mono" text-anchor="middle">FII −₹693CR · DII ₹2L</text>
+      </g>
+ 
+      <!-- ── LEVELS NODE ── -->
+      <g class="hub-node" id="node-levels" onclick="openPanel('levels')" style="cursor:pointer">
+        <rect x="360" y="390" width="140" height="72" rx="4" fill="#071530" stroke="#1A3A5C" stroke-width="1.8" filter="url(#fBlue)"/>
+        <text x="430" y="412" fill="#4A90D9" font-size="20" text-anchor="middle">📊</text>
+        <text x="430" y="432" fill="#7FB8E8" font-size="11" font-weight="700" font-family="Space Grotesk" text-anchor="middle">KEY LEVELS</text>
+        <text x="430" y="449" fill="#FFFFFF" font-size="11" font-family="Space Mono" text-anchor="middle">NIFTY · BANK NIFTY</text>
+      </g>
+ 
+    </svg>
+  </div>
+ 
+  <!-- ── TRENDING CARDS ── -->
+  <div class="trending-section">
+    <div class="trending-title">📈 Trending Today — Click to Explore</div>
+    <div class="trending-strip">
+ 
+      <!-- ══ CARD 1: CRUDE CRASH ══ -->
+      <div class="trend-card tc-red" onclick="openPanel('crude')">
+        <div class="trend-chart" style="background:radial-gradient(ellipse at 50% 80%,#2A0800 0%,#0C0200 70%)">
+          <svg class="chart-line-svg" viewBox="0 0 240 150" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="crudeFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C0392B" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#C0392B" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="fRed2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Price grid lines -->
+            <line x1="0" y1="40" x2="240" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="80" x2="240" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="120" x2="240" y2="120" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- Fill area -->
+            <path d="M0,28 C20,28 35,30 55,34 C75,38 90,42 110,55 C130,68 148,82 168,100 C185,116 205,125 240,130 L240,150 L0,150 Z" fill="url(#crudeFill)"/>
+            <!-- Main line with draw animation -->
+            <path class="line-draw line-glow" d="M0,28 C20,28 35,30 55,34 C75,38 90,42 110,55 C130,68 148,82 168,100 C185,116 205,125 240,130" fill="none" stroke="#FF4444" stroke-width="2.5" filter="url(#fRed2)" style="color:#FF4444"/>
+            <!-- Crash arrow at end -->
+            <polygon points="232,118 242,108 242,128" fill="#FF4444" opacity="0.9"/>
+            <!-- Price labels -->
+            <text x="6" y="26" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Space Mono">$94</text>
+            <text x="170" y="108" fill="#FF6666" font-size="11" font-family="Space Mono" font-weight="700">&lt;$80</text>
+            <!-- $80 alarm line -->
+            <line x1="0" y1="126" x2="240" y2="126" stroke="#FF4444" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+            <text x="6" y="122" fill="#FF4444" font-size="8" font-family="Space Mono" opacity="0.7">$80</text>
+            <!-- Animated pulse dot at current price -->
+            <circle cx="232" cy="130" r="5" fill="#FF4444" opacity="0.9">
+              <animate attributeName="r" values="5;9;5" dur="1.6s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.9;0.2;0.9" dur="1.6s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="232" cy="130" r="3.5" fill="#FF4444"/>
+          </svg>
+          <!-- Label overlay -->
+          <div style="position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:9px;color:#FF4444;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-shadow:0 0 8px rgba(255,68,68,0.8)">−5% TODAY</div>
+          <div style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">BRENT CRUDE</div>
+        </div>
+        <div class="trend-info">
+          <span class="trend-tag" style="background:rgba(192,57,43,0.2);color:#FF7070;border:1px solid rgba(192,57,43,0.5)">🛢 CRUDE OIL</span>
+          <div class="trend-head">Brent crashes below $80 · 3.5-month low as Iran sanctions set to lift</div>
+          <div class="trend-num" style="color:#FF4444"><span class="live-pip" style="background:#FF4444"></span>▼ &lt;$80 · −5% day</div>
+        </div>
+      </div>
+ 
+      <!-- ══ CARD 2: DOW ATH ══ -->
+      <div class="trend-card tc-green" onclick="openPanel('dow')">
+        <div class="trend-chart" style="background:radial-gradient(ellipse at 50% 20%,#071E10 0%,#020C08 70%)">
+          <svg class="chart-line-svg" viewBox="0 0 240 150" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="dowFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00FF88" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#00FF88" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="fGreen2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Grid -->
+            <line x1="0" y1="40" x2="240" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="80" x2="240" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="120" x2="240" y2="120" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- Fill -->
+            <path d="M0,122 C30,110 60,95 90,78 C115,63 140,46 165,28 C185,16 210,10 240,7 L240,150 L0,150 Z" fill="url(#dowFill)"/>
+            <!-- Line -->
+            <path class="line-draw line-glow" d="M0,122 C30,110 60,95 90,78 C115,63 140,46 165,28 C185,16 210,10 240,7" fill="none" stroke="#00FF88" stroke-width="2.5" filter="url(#fGreen2)" style="color:#00FF88"/>
+            <!-- ATH star burst -->
+            <text x="196" y="20" fill="#FFD700" font-size="22" filter="url(#fGreen2)">★</text>
+            <!-- Labels -->
+            <text x="6" y="140" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Space Mono">48K</text>
+            <text x="148" y="24" fill="#00FF88" font-size="12" font-family="Space Mono" font-weight="700">52,000+</text>
+            <!-- ATH horizontal line -->
+            <line x1="0" y1="7" x2="240" y2="7" stroke="#FFD700" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+            <text x="4" y="5" fill="#FFD700" font-size="7" font-family="Space Mono" opacity="0.8">ALL-TIME HIGH</text>
+            <!-- Pulse at top -->
+            <circle cx="237" cy="7" r="5" fill="#00FF88" opacity="0.9">
+              <animate attributeName="r" values="5;10;5" dur="1.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.9;0.1;0.9" dur="1.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="237" cy="7" r="3.5" fill="#00FF88"/>
+          </svg>
+          <div style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">DOW JONES</div>
+          <div style="position:absolute;bottom:10px;right:10px;font-family:'Space Mono',monospace;font-size:9px;color:#00FF88;letter-spacing:2px;font-weight:700;text-shadow:0 0 8px rgba(0,255,136,0.8)">+331 PTS</div>
+        </div>
+        <div class="trend-info">
+          <span class="trend-tag" style="background:rgba(26,122,74,0.2);color:#00FF88;border:1px solid rgba(0,255,136,0.4)">🇺🇸 DOW JONES</span>
+          <div class="trend-head">52,000 crossed for the very first time — historic all-time high</div>
+          <div class="trend-num" style="color:#00FF88"><span class="live-pip" style="background:#00FF88"></span>▲ +331 pts · NEW RECORD</div>
+        </div>
+      </div>
+ 
+      <!-- ══ CARD 3: GOLD ══ -->
+      <div class="trend-card tc-gold" onclick="openPanel('metals')">
+        <div class="trend-chart" style="background:radial-gradient(ellipse at 50% 30%,#221500 0%,#0C0800 70%)">
+          <svg class="chart-line-svg" viewBox="0 0 240 150" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFD700" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="fGold2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Grid -->
+            <line x1="0" y1="40" x2="240" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="80" x2="240" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- Bars with gradient and staggered grow -->
+            <rect x="8"  y="95" width="16" height="55" rx="2" fill="#C8922A" opacity="0.7" transform="scaleY(0)" transform-origin="0 150" style="animation:barGrow 0.4s 0.0s ease forwards"/>
+            <rect x="30" y="88" width="16" height="62" rx="2" fill="#C8922A" opacity="0.75" style="animation:barGrow 0.4s 0.08s ease forwards;transform-origin:30px 150px;transform:scaleY(0)"/>
+            <rect x="52" y="92" width="16" height="58" rx="2" fill="#C8922A" opacity="0.7" style="animation:barGrow 0.4s 0.16s ease forwards;transform-origin:52px 150px;transform:scaleY(0)"/>
+            <rect x="74" y="82" width="16" height="68" rx="2" fill="#C8922A" opacity="0.8" style="animation:barGrow 0.4s 0.24s ease forwards;transform-origin:74px 150px;transform:scaleY(0)"/>
+            <rect x="96" y="75" width="16" height="75" rx="2" fill="#D4962E" opacity="0.85" style="animation:barGrow 0.4s 0.32s ease forwards;transform-origin:96px 150px;transform:scaleY(0)"/>
+            <rect x="118" y="78" width="16" height="72" rx="2" fill="#C8922A" opacity="0.8" style="animation:barGrow 0.4s 0.40s ease forwards;transform-origin:118px 150px;transform:scaleY(0)"/>
+            <rect x="140" y="65" width="16" height="85" rx="2" fill="#E8B84B" opacity="0.88" style="animation:barGrow 0.4s 0.48s ease forwards;transform-origin:140px 150px;transform:scaleY(0)"/>
+            <rect x="162" y="55" width="16" height="95" rx="2" fill="#E8B84B" opacity="0.9" style="animation:barGrow 0.4s 0.56s ease forwards;transform-origin:162px 150px;transform:scaleY(0)"/>
+            <rect x="184" y="45" width="16" height="105" rx="2" fill="#FFD700" opacity="0.95" style="animation:barGrow 0.4s 0.64s ease forwards;transform-origin:184px 150px;transform:scaleY(0)"/>
+            <rect x="206" y="30" width="16" height="120" rx="2" fill="#FFD700" style="animation:barGrow 0.4s 0.72s ease forwards;transform-origin:206px 150px;transform:scaleY(0)"/>
+            <!-- Shimmer on last bar -->
+            <rect x="206" y="30" width="16" height="30" rx="2" fill="rgba(255,255,255,0.25)" style="animation:barGrow 0.4s 0.72s ease forwards;transform-origin:206px 60px;transform:scaleY(0)"/>
+            <!-- Line on top of bars -->
+            <path class="line-draw" d="M16,95 L38,88 L60,92 L82,82 L104,75 L126,78 L148,65 L170,55 L192,45 L214,30" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.6" filter="url(#fGold2)"/>
+            <!-- Labels -->
+            <text x="6" y="18" fill="#FFD700" font-size="11" font-family="Space Mono" font-weight="700">₹1,53,000</text>
+            <text x="6" y="30" fill="rgba(255,255,255,0.3)" font-size="8" font-family="Space Mono">3rd GREEN DAY</text>
+            <!-- Pulse dot -->
+            <circle cx="214" cy="30" r="5" fill="#FFD700">
+              <animate attributeName="r" values="5;9;5" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="214" cy="30" r="3" fill="#FFD700"/>
+          </svg>
+          <div style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">GOLD MCX</div>
+          <div style="position:absolute;bottom:10px;right:10px;font-family:'Space Mono',monospace;font-size:9px;color:#FFD700;letter-spacing:2px;font-weight:700;text-shadow:0 0 8px rgba(255,215,0,0.9)">+₹175</div>
+        </div>
+        <div class="trend-info">
+          <span class="trend-tag" style="background:rgba(200,146,42,0.2);color:#FFD700;border:1px solid rgba(255,215,0,0.4)">✨ GOLD MCX</span>
+          <div class="trend-head">Gold crosses ₹1,53,000 · third consecutive green session</div>
+          <div class="trend-num" style="color:#FFD700"><span class="live-pip" style="background:#FFD700"></span>▲ ₹1,53,000 · +₹175</div>
+        </div>
+      </div>
+ 
+      <!-- ══ CARD 4: SILVER CRASH ══ -->
+      <div class="trend-card tc-silver" onclick="openPanel('metals')">
+        <div class="trend-chart" style="background:radial-gradient(ellipse at 50% 70%,#0E0E1A 0%,#050508 70%)">
+          <svg class="chart-line-svg" viewBox="0 0 240 150" preserveAspectRatio="none">
+            <defs>
+              <filter id="fSilver"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Grid -->
+            <line x1="0" y1="50" x2="240" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="100" x2="240" y2="100" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- Candles: up up mixed up BIG CRASH -->
+            <!-- Candle 1 - green -->
+            <line x1="30" y1="22" x2="30" y2="50" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <rect x="22" y="30" width="16" height="15" rx="1" fill="#1A7A4A"/>
+            <line x1="30" y1="48" x2="30" y2="58" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <!-- Candle 2 - green -->
+            <line x1="65" y1="18" x2="65" y2="28" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <rect x="57" y="28" width="16" height="20" rx="1" fill="#1A7A4A"/>
+            <line x1="65" y1="48" x2="65" y2="55" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <!-- Candle 3 - small red -->
+            <line x1="100" y1="24" x2="100" y2="32" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <rect x="92" y="32" width="16" height="12" rx="1" fill="#C0392B"/>
+            <line x1="100" y1="44" x2="100" y2="52" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <!-- Candle 4 - green -->
+            <line x1="135" y1="20" x2="135" y2="28" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <rect x="127" y="28" width="16" height="14" rx="1" fill="#1A7A4A"/>
+            <line x1="135" y1="42" x2="135" y2="50" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <!-- Candle 5 - CRASH (big red) -->
+            <line x1="185" y1="28" x2="185" y2="38" stroke="rgba(255,80,80,0.8)" stroke-width="2"/>
+            <rect x="173" y="38" width="24" height="80" rx="2" fill="#C0392B" filter="url(#fSilver)">
+              <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+            </rect>
+            <line x1="185" y1="118" x2="185" y2="130" stroke="rgba(255,80,80,0.8)" stroke-width="2"/>
+            <!-- Crash label with glow -->
+            <text x="148" y="75" fill="#FF4444" font-size="10" font-family="Space Mono" font-weight="700" filter="url(#fSilver)">CRASH!</text>
+            <!-- Arrow -->
+            <polygon points="186,122 178,110 194,110" fill="#FF4444" filter="url(#fSilver)"/>
+            <!-- Labels -->
+            <text x="6" y="18" fill="rgba(255,255,255,0.35)" font-size="8" font-family="Space Mono">₹2,63,500</text>
+            <text x="6" y="140" fill="#FF4444" font-size="10" font-family="Space Mono" font-weight="700">₹2,50,000</text>
+            <!-- Pulse -->
+            <circle cx="185" cy="130" r="5" fill="#FF4444">
+              <animate attributeName="r" values="5;9;5" dur="1.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          <div style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">SILVER MCX</div>
+          <div style="position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:9px;color:#FF4444;letter-spacing:2px;font-weight:700;text-shadow:0 0 8px rgba(255,68,68,0.9)">−₹13,500</div>
+        </div>
+        <div class="trend-info">
+          <span class="trend-tag" style="background:rgba(160,160,200,0.15);color:#C8C8FF;border:1px solid rgba(160,160,220,0.4)">🥈 SILVER MCX</span>
+          <div class="trend-head">Silver crashes ₹13,500 in a single session — sharp single-day correction</div>
+          <div class="trend-num" style="color:#FF4444"><span class="live-pip" style="background:#FF4444"></span>▼ ₹2,50,000 · −₹13,500</div>
+        </div>
+      </div>
+ 
+      <!-- ══ CARD 5: MODI-TRUMP ══ -->
+      <div class="trend-card tc-gold" onclick="openPanel('g7')">
+        <div class="trend-chart" style="background:radial-gradient(ellipse at 40% 50%,#1A1000 0%,#080600 70%);display:flex;align-items:center;justify-content:center;">
+          <!-- Animated diplomatic visual -->
+          <svg class="chart-line-svg" viewBox="0 0 240 150">
+            <defs>
+              <filter id="fGold3"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <radialGradient id="g7Bg" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(200,146,42,0.12)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <!-- Glowing backdrop circle -->
+            <circle cx="120" cy="72" r="52" fill="url(#g7Bg)">
+              <animate attributeName="r" values="52;60;52" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <!-- India flag colours -->
+            <rect x="60" y="36" width="30" height="8" rx="2" fill="#FF9933" opacity="0.9"/>
+            <rect x="60" y="44" width="30" height="8" rx="2" fill="#FFFFFF" opacity="0.9"/>
+            <rect x="60" y="52" width="30" height="8" rx="2" fill="#138808" opacity="0.9"/>
+            <!-- Ashoka chakra dot -->
+            <circle cx="75" cy="48" r="4" fill="none" stroke="#000080" stroke-width="1" opacity="0.6"/>
+            <!-- US flag colours -->
+            <rect x="150" y="36" width="30" height="8" rx="2" fill="#B22234" opacity="0.9"/>
+            <rect x="150" y="44" width="30" height="8" rx="2" fill="#FFFFFF" opacity="0.9"/>
+            <rect x="150" y="52" width="30" height="8" rx="2" fill="#3C3B6E" opacity="0.9"/>
+            <!-- Stars on US flag -->
+            <text x="152" y="48" fill="white" font-size="5">★★★</text>
+            <!-- Handshake in centre -->
+            <text x="105" y="82" fill="#FFD700" font-size="32" filter="url(#fGold3)">🤝</text>
+            <!-- Pulsing rings -->
+            <circle cx="120" cy="72" r="40" fill="none" stroke="#C8922A" stroke-width="1" opacity="0.5">
+              <animate attributeName="r" values="40;58;40" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.5;0;0.5" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Time label -->
+            <rect x="82" y="108" width="76" height="20" rx="10" fill="rgba(200,146,42,0.2)" stroke="rgba(200,146,42,0.5)" stroke-width="1"/>
+            <text x="120" y="122" fill="#FFD700" font-size="11" font-family="Space Mono" font-weight="700" text-anchor="middle">6:15 PM IST</text>
+          </svg>
+        </div>
+        <div class="trend-info">
+          <span class="trend-tag" style="background:rgba(200,146,42,0.2);color:#FFD700;border:1px solid rgba(200,146,42,0.5)">🤝 G7 · DIPLOMATIC</span>
+          <div class="trend-head">Modi–Trump G7 bilateral — first formal meeting in 16 months</div>
+          <div class="trend-num" style="color:#C8922A"><span class="live-pip" style="background:#FFD700"></span>TODAY · 6:15 PM IST</div>
+        </div>
+      </div>
+ 
+      <!-- ══ CARD 6: FII/DII FLOWS ══ -->
+      <div class="trend-card tc-red" onclick="openPanel('fii')">
+        <div class="trend-chart" style="background:radial-gradient(ellipse at 50% 50%,#140508 0%,#050205 70%)">
+          <svg class="chart-line-svg" viewBox="0 0 240 150" preserveAspectRatio="none">
+            <defs>
+              <filter id="fRed3"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Grid -->
+            <line x1="0" y1="30" x2="240" y2="30" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="90" x2="240" y2="90" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="0" y1="130" x2="240" y2="130" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- ZERO LINE prominent -->
+            <line x1="0" y1="75" x2="240" y2="75" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="188" y="71" fill="rgba(255,255,255,0.4)" font-size="8" font-family="Space Mono">ZERO</text>
+            <!-- FII line: was buying, dropped below zero -->
+            <path class="line-draw" d="M0,30 L35,28 L65,25 L80,22 L95,75 L110,110 L135,108 L160,112 L185,115 L210,118 L240,120" fill="none" stroke="#FF4444" stroke-width="2.5" filter="url(#fRed3)"/>
+            <!-- Fill below zero -->
+            <path d="M95,75 L110,110 L135,108 L160,112 L185,115 L210,118 L240,120 L240,75 Z" fill="rgba(192,57,43,0.2)"/>
+            <!-- DII bar (tiny — near zero) -->
+            <rect x="220" y="73" width="14" height="2" rx="1" fill="#C8922A" opacity="0.8"/>
+            <text x="218" y="68" fill="#C8922A" font-size="7" font-family="Space Mono">DII ₹2L</text>
+            <!-- Labels -->
+            <text x="6" y="22" fill="#00FF88" font-size="8" font-family="Space Mono" opacity="0.6">BUYING ▲</text>
+            <text x="6" y="138" fill="#FF4444" font-size="8" font-family="Space Mono" opacity="0.8">SELLING ▼</text>
+            <text x="6" y="118" fill="#FF4444" font-size="10" font-family="Space Mono" font-weight="700" filter="url(#fRed3)">−₹693 Cr</text>
+            <!-- Pulse at line end -->
+            <circle cx="240" cy="120" r="5" fill="#FF4444">
+              <animate attributeName="r" values="5;9;5" dur="1.6s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="240" cy="120" r="3" fill="#FF4444"/>
+          </svg>
+          <div style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px">FII · DII FLOWS</div>
+          <div style="position:absolute;top:10px;right:10px;font-family:'Space Mono',monospace;font-size:9px;color:#FF4444;letter-spacing:1px;font-weight:700;text-shadow:0 0 8px rgba(255,68,68,0.8)">NET SELLER</div>
+        </div>
+        <div class="trend-info">
+          <span class="trend-tag" style="background:rgba(192,57,43,0.2);color:#FF7070;border:1px solid rgba(192,57,43,0.5)">⚠️ FII · DII</span>
+          <div class="trend-head">Both FII and DII virtually absent — market running on pure sentiment</div>
+          <div class="trend-num" style="color:#FF4444"><span class="live-pip" style="background:#FF4444"></span>FII −₹693Cr · DII ₹2L only</div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <!-- ── QUIZ SECTION ── -->
+  <div class="quiz-section">
+    <div class="quiz-card">
+      <div class="quiz-hd">⚡ Market Mastermind</div>
+      <div class="quiz-sub">8 questions · Based on today's Power Breakfast · 17 June 2026</div>
+ 
+      <!-- Animated question counter strip -->
+      <div style="display:flex;gap:6px;margin-bottom:20px;" id="qDots"></div>
+ 
+      <div class="q-prog"><div class="q-prog-fill" id="qp"></div></div>
+ 
+      <div id="qArea2">
+        <!-- Question number badge -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <div id="qBadge" style="background:var(--gold);color:var(--ink);font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:4px 12px;letter-spacing:2px;"></div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;color:rgba(200,146,42,0.5);letter-spacing:1px;" id="qCat"></div>
+        </div>
+        <div class="q-q" id="qq"></div>
+        <div class="q-opts" id="qo"></div>
+        <div class="q-fb" id="qfb"></div>
+        <div class="q-foot">
+          <div class="q-sc">Score: <span id="qsc">0</span> / 8 &nbsp;·&nbsp; <span id="qStreak" style="color:var(--gold)"></span></div>
+          <button class="q-next" id="qnext">Continue →</button>
+        </div>
+      </div>
+ 
+      <div class="q-end" id="qend">
+        <div class="confetti-wrap" id="confettiWrap"></div>
+        <div class="q-end-congrats">🎉 Congratulations!</div>
+        <div class="q-end-sc" id="qesc">0</div>
+        <div class="q-end-lb">out of 8 — 17 June 2026</div>
+        <div class="q-outstanding" id="qOutstanding"></div>
+        <div class="q-end-msg" id="qemsg"></div>
+        <button class="q-restart" onclick="qRestart()">Play Again</button>
+      </div>
+    </div>
+  </div>
+ 
+</div><!-- end screen-hub -->
+ 
+ 
+<!-- ══════════════════════════════════════
+     PANEL OVERLAY
+══════════════════════════════════════ -->
+<div id="panel-overlay" onclick="closePanel(event)">
+  <div class="panel-box" id="panelBox">
+    <div class="panel-stripe" id="panelStripe"></div>
+    <div class="panel-head">
+      <div class="panel-eyebrow" id="panelEye"></div>
+      <div class="panel-title" id="panelTitle"></div>
+      <button class="panel-close" onclick="closePanel(null,true)">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+</div>
+ 
+ 
+<script>
+/* ════════════════
+   PANEL DATA
+════════════════ */
+const PANELS = {
+ 
+  overview:{
+    stripe:'#C8922A', eye:'MARKET OVERVIEW · 17 JUNE 2026', title:'Morning at a Glance',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Nifty 50</div><div class="stat-box-val">24,050</div><div class="stat-box-chg chg-up">▲ GIFT +50 pts</div></div>
+        <div class="stat-box"><div class="stat-box-label">Bank Nifty</div><div class="stat-box-val">57,600</div><div class="stat-box-chg chg-up">▲ Watching 57,800</div></div>
+        <div class="stat-box"><div class="stat-box-label">Market Mood</div><div class="stat-box-val">72/100</div><div class="stat-box-chg chg-up">OPTIMISM</div></div>
+        <div class="stat-box"><div class="stat-box-label">Brent Crude</div><div class="stat-box-val">&lt;$80</div><div class="stat-box-chg chg-dn">▼ 3.5-Month Low</div></div>
+        <div class="stat-box"><div class="stat-box-label">Dollar Index</div><div class="stat-box-val">&lt;100</div><div class="stat-box-chg chg-dn">7th consecutive day</div></div>
+        <div class="stat-box"><div class="stat-box-label">US 10Y Yield</div><div class="stat-box-val">4.43%</div><div class="stat-box-chg chg-dn">1-Month Low</div></div>
+      </div>
+      <div class="quote-block">"Everything looks good. The end of the war is nearly certain — we're just waiting for the formal signing. No reason to worry. Crude being low is a big positive." — <strong>Anil Singhvi, Zee Business</strong></div>
+      <p class="panel-text">Today's session is shaped by two massive global events happening within hours of each other: the <strong>US Fed rate decision tonight</strong> and the <strong>Modi–Trump bilateral at G7</strong>. Neither is fully priced in yet. Until both play out, expect the market to trade in a <strong>positive but range-bound</strong> manner.</p>
+      <div class="strategy-block">
+        <div class="strategy-block-title">Today's Playbook</div>
+        <div class="strat-row"><span class="strat-key">Nifty Bias</span><span class="strat-val" style="color:#5edb97">Positive · Range-bound</span></div>
+        <div class="strat-row"><span class="strat-key">Wait for</span><span class="strat-val" style="color:#E8B84B">Iran signing + Fed commentary</span></div>
+        <div class="strat-row"><span class="strat-key">Best Sectors</span><span class="strat-val" style="color:#5edb97">Banks · Auto · OMCs · NBFCs</span></div>
+        <div class="strat-row"><span class="strat-key">Key Risk</span><span class="strat-val" style="color:#ff8070">FII absent · Tech correction</span></div>
+      </div>
+    `
+  },
+ 
+  crude:{
+    stripe:'#C8922A', eye:'COMMODITY · CRUDE OIL', title:'Brent Breaks Below $80',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Brent Price</div><div class="stat-box-val">&lt;$80</div><div class="stat-box-chg chg-dn">▼ −5% single day</div></div>
+        <div class="stat-box"><div class="stat-box-label">Low Since</div><div class="stat-box-val">3.5 Mo</div><div class="stat-box-chg chg-dn">Lowest since Feb 2026</div></div>
+        <div class="stat-box"><div class="stat-box-label">MCX Crude</div><div class="stat-box-val">~₹7,100</div><div class="stat-box-chg chg-dn">▼ Oversold territory</div></div>
+      </div>
+      <p class="panel-text">Crude oil cratered as markets priced in the near-certain lifting of <strong>Iranian oil sanctions</strong> following the US-Iran peace agreement. Iran holds massive floating stock that's expected to flood markets once sanctions are removed — the Strait of Hormuz's formal opening is the trigger.</p>
+      <p class="panel-text">Expert Ajay Bagga noted the Indian crude basket averaged <strong>$114 in April</strong> and <strong>$106 in May</strong>. It has now fallen to below $80 — a dramatic shift that benefits India enormously on fiscal deficit, inflation, and rate-cut expectations.</p>
+      <div class="quote-block">If the Iran deal is a comprehensive, permanent agreement — crude could comfortably settle in the <strong>$70–$75 range</strong>. — <strong>Anil Singhvi</strong></div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">Crude MCX Intraday Strategy · Manoj Jain</div>
+        <div class="strat-row"><span class="strat-key">Stance</span><span class="strat-val" style="color:#5edb97">BUY on dips · Oversold</span></div>
+        <div class="strat-row"><span class="strat-key">Buy at</span><span class="strat-val">₹7,120</span></div>
+        <div class="strat-row"><span class="strat-key">Stop Loss</span><span class="strat-val" style="color:#ff8070">₹7,000</span></div>
+        <div class="strat-row"><span class="strat-key">Target</span><span class="strat-val" style="color:#5edb97">₹7,350</span></div>
+        <div class="strat-row"><span class="strat-key">⚠️ Warning</span><span class="strat-val" style="color:#ff8070">NO fresh shorts at these levels</span></div>
+        <div class="strat-row"><span class="strat-key">Key support</span><span class="strat-val">$75 globally</span></div>
+      </div>
+      <p class="panel-text" style="margin-top:16px">Sectors that <strong>benefit most</strong> from lower crude: Banks (rate cut hopes), Auto (input costs fall), OMCs/IOC/BPCL/HPCL (refining margin surge), NBFCs (lower inflation = lower rates).</p>
+    `
+  },
+ 
+  iran:{
+    stripe:'#1A7A4A', eye:'GEOPOLITICAL · IRAN PEACE DEAL', title:'The Deal That\'s Reshaping Markets',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Signing Date</div><div class="stat-box-val">Thu/Fri</div><div class="stat-box-chg chg-up">Geneva · JD Vance leads</div></div>
+        <div class="stat-box"><div class="stat-box-label">Iran Oil</div><div class="stat-box-val">Immediate</div><div class="stat-box-chg chg-up">Sell oil from Day 1</div></div>
+        <div class="stat-box"><div class="stat-box-label">Hormuz</div><div class="stat-box-val">Open Fri</div><div class="stat-box-chg chg-up">US blockade lifting</div></div>
+      </div>
+      <p class="panel-text">The deal framework is becoming clear: <strong>Iran gets to sell oil immediately</strong> and regains access to global banking, insurance, and transportation. The UK, Italy, Germany, and France have all agreed to lift UN-backed sanctions the moment the deal is formally signed.</p>
+      <p class="panel-text">Trump announced at the G7 that he will personally present every condition of the agreement and share a copy with the US Congress. A US official confirmed the signing should happen within two days — expected Thursday or Friday in Geneva.</p>
+      <div class="quote-block">A <strong>$300 billion reconstruction package</strong> for Iran was also discussed at G7. Gulf states (Qatar, UAE) are expected to play a major role, alongside private international companies. — <strong>Ajay Bagga</strong></div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">What to Watch</div>
+        <div class="strat-row"><span class="strat-key">June 19 earlier</span><span class="strat-val" style="color:#5edb97">Formal signing = crude rallies</span></div>
+        <div class="strat-row"><span class="strat-key">If deal delayed</span><span class="strat-val" style="color:#ff8070">Crude may bounce from $75</span></div>
+        <div class="strat-row"><span class="strat-key">Full open Hormuz</span><span class="strat-val">Weeks to normalize flow</span></div>
+        <div class="strat-row"><span class="strat-key">India impact</span><span class="strat-val" style="color:#5edb97">PHENOMENAL — Bagga</span></div>
+      </div>
+    `
+  },
+ 
+  dow:{
+    stripe:'#1A3A5C', eye:'GLOBAL MARKETS · WALL STREET', title:'Dow Crosses 52,000 — First Time Ever',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Dow Jones</div><div class="stat-box-val">52,000+</div><div class="stat-box-chg chg-up">▲ ALL-TIME HIGH +331pts</div></div>
+        <div class="stat-box"><div class="stat-box-label">S&P 500</div><div class="stat-box-val">Dipped</div><div class="stat-box-chg chg-dn">Profit taking · 3-day streak ends</div></div>
+        <div class="stat-box"><div class="stat-box-label">Nasdaq</div><div class="stat-box-val">−300 pts</div><div class="stat-box-chg chg-dn">Tech sector correction</div></div>
+      </div>
+      <p class="panel-text">The Dow Jones crossed the historic <strong>52,000 milestone for the very first time</strong>, closing the session with a 331-point gain and hitting intraday all-time highs. The driver was the sharp drop in crude oil prices and Iran deal optimism.</p>
+      <p class="panel-text">However, it was a mixed session on Wall Street. The S&P 500 and Nasdaq broke their three-day winning streak as investors took profits in technology stocks ahead of the important <strong>US Fed decision tonight</strong>. The split signals: the "old economy" (Dow) is cheering lower crude; "new economy" (Nasdaq) is being cautious about interest rate futures.</p>
+      <div class="quote-block">Space X — which recently listed — has surged <strong>49% from its IPO price</strong> and officially overtook Amazon in market capitalization. A massive milestone, given Amazon generates $100 billion in annual cash flow. — <strong>Ajay Bagga</strong></div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">What This Means for Nifty</div>
+        <div class="strat-row"><span class="strat-key">Sentiment</span><span class="strat-val" style="color:#5edb97">Positive carry-over</span></div>
+        <div class="strat-row"><span class="strat-key">Point-for-point follow</span><span class="strat-val" style="color:#ff8070">Unlikely — Singhvi</span></div>
+        <div class="strat-row"><span class="strat-key">Nifty already priced</span><span class="strat-val">Part of deal on Friday</span></div>
+        <div class="strat-row"><span class="strat-key">Dow Futures</span><span class="strat-val">+100 pts ahead of Fed</span></div>
+      </div>
+    `
+  },
+ 
+  fed:{
+    stripe:'#9B59B6', eye:'CENTRAL BANK · US FEDERAL RESERVE', title:'Fed Decides Tonight — All Eyes on Warsh',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Decision</div><div class="stat-box-val">Tonight</div><div class="stat-box-chg chg-ne">Late IST hours</div></div>
+        <div class="stat-box"><div class="stat-box-label">Market Expects</div><div class="stat-box-val">PAUSE</div><div class="stat-box-chg chg-up">Rate unchanged</div></div>
+        <div class="stat-box"><div class="stat-box-label">US 10Y Yield</div><div class="stat-box-val">4.43%</div><div class="stat-box-chg chg-dn">1-Month Low · Softening</div></div>
+      </div>
+      <p class="panel-text">This is a landmark Fed meeting — the <strong>first rate decision under new Chair Kevin Warsh</strong>. The market overwhelming expects rates to remain unchanged, but Warsh's commentary on the health of the US economy and forward guidance will be dissected word by word.</p>
+      <p class="panel-text">The Dollar Index has been below 100 for <strong>seven consecutive days</strong>, touching a two-week low — signaling that markets are already betting on a less hawkish stance from the new Fed Chair. US 10-year Treasury yields at a one-month low reinforce this.</p>
+      <div class="quote-block">Markets are <strong>range-bound ahead of the Fed commentary</strong>. Do not carry heavy overnight positions. After the statement, precious metals could face another round of selling if the tone is hawkish. — <strong>Manoj Kumar Jain</strong></div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">Scenario Watch</div>
+        <div class="strat-row"><span class="strat-key">If PAUSE (hawkish tone)</span><span class="strat-val" style="color:#ff8070">Gold/Silver may sell off</span></div>
+        <div class="strat-row"><span class="strat-key">If PAUSE (dovish tone)</span><span class="strat-val" style="color:#5edb97">Metals rally · Nifty lifts</span></div>
+        <div class="strat-row"><span class="strat-key">Rate hike surprise</span><span class="strat-val" style="color:#ff8070">Very low probability</span></div>
+        <div class="strat-row"><span class="strat-key">Rate cut surprise</span><span class="strat-val" style="color:#5edb97">Markets party</span></div>
+      </div>
+    `
+  },
+ 
+  g7:{
+    stripe:'#C8922A', eye:'GEOPOLITICAL · G7 SUMMIT', title:'Modi–Trump Bilateral · Today 6:15 PM IST',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Meeting Time</div><div class="stat-box-val">6:15 PM</div><div class="stat-box-chg chg-up">IST · Today</div></div>
+        <div class="stat-box"><div class="stat-box-label">Gap Since Last</div><div class="stat-box-val">16 Mo</div><div class="stat-box-chg chg-ne">First formal bilateral</div></div>
+        <div class="stat-box"><div class="stat-box-label">Venue</div><div class="stat-box-val">G7</div><div class="stat-box-chg chg-ne">Canada · Kananaskis</div></div>
+      </div>
+      <p class="panel-text">Prime Minister Modi and President Trump are set for their first formal bilateral meeting in 16 months at the G7 summit. The two had an informal reunion yesterday, with the formal sit-down scheduled for this evening at 6:15 PM IST.</p>
+      <p class="panel-text">Topics expected to cover: <strong>trade relations</strong> (tariffs on Indian goods), <strong>defence cooperation</strong> (following the HAL/L&T drone procurement story), <strong>technology partnerships</strong> (AI data centers, semiconductors), and potentially India's role in <strong>Iran reconstruction</strong> given Gulf state involvement.</p>
+      <div class="quote-block">Trump at G7: <strong>"The Strait of Hormuz will open on Friday and the US blockade will be lifted."</strong> He stated he will personally hold a press conference to detail every condition of the Iran agreement.</div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">Market Impact Watch · Post-Meeting</div>
+        <div class="strat-row"><span class="strat-key">Trade deal signals</span><span class="strat-val" style="color:#5edb97">IT, Pharma rally</span></div>
+        <div class="strat-row"><span class="strat-key">Defence cooperation</span><span class="strat-val" style="color:#5edb97">HAL, L&T, BEL benefit</span></div>
+        <div class="strat-row"><span class="strat-key">No clear outcome</span><span class="strat-val" style="color:#E8B84B">Market neutral reaction</span></div>
+        <div class="strat-row"><span class="strat-key">Tariff mention</span><span class="strat-val" style="color:#ff8070">IT sector caution</span></div>
+      </div>
+    `
+  },
+ 
+  metals:{
+    stripe:'#C8922A', eye:'COMMODITIES · PRECIOUS METALS', title:'Gold Rises, Silver Crashes',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">Gold MCX</div><div class="stat-box-val">₹1,53,000</div><div class="stat-box-chg chg-up">▲ +₹175 · 3rd Day</div></div>
+        <div class="stat-box"><div class="stat-box-label">Silver MCX</div><div class="stat-box-val">₹2,50,000</div><div class="stat-box-chg chg-dn">▼ −₹13,500 Sharp</div></div>
+        <div class="stat-box"><div class="stat-box-label">Gold Global</div><div class="stat-box-val">Rising</div><div class="stat-box-chg chg-up">3rd consecutive day</div></div>
+      </div>
+      <p class="panel-text">Gold and silver are telling two different stories today. <strong>Gold continues its 3-day winning streak</strong>, closing firmly in the green as the dollar remains weak and yields soften. However, <strong>silver crashed ₹13,500</strong> in a single session — an unusually sharp single-day move.</p>
+      <p class="panel-text">Commodity expert Manoj Jain notes that the crude oil correction is providing an underlying cushion to precious metals. However, both metals are in a <strong>range-bound trade ahead of the Fed decision tonight</strong>. Silver is currently structurally more attractive for intraday trades.</p>
+      <div class="quote-block">Silver <strong>looks structurally better than Gold today</strong> for a trading bet. Markets will remain in a range before Fed commentary — do not carry heavy overnight positions. — <strong>Manoj Kumar Jain, Prithvi Finmart</strong></div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">Trading Strategy · Manoj Jain</div>
+        <div class="strat-row"><span class="strat-key">Silver July Fut Buy</span><span class="strat-val">₹2,48,000</span></div>
+        <div class="strat-row"><span class="strat-key">Silver Stop Loss</span><span class="strat-val" style="color:#ff8070">₹2,46,000</span></div>
+        <div class="strat-row"><span class="strat-key">Silver Target</span><span class="strat-val" style="color:#5edb97">₹2,53,000</span></div>
+        <div class="strat-row"><span class="strat-key">Gold stance</span><span class="strat-val">Range-bound · No fresh call</span></div>
+        <div class="strat-row"><span class="strat-key">⚠️ Risk</span><span class="strat-val" style="color:#ff8070">Hawkish Fed = metals sell</span></div>
+      </div>
+    `
+  },
+ 
+  fii:{
+    stripe:'#C0392B', eye:'INSTITUTIONAL FLOWS · FII & DII', title:'Both FII and DII Virtually Absent',
+    html:`
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-box-label">FII Net</div><div class="stat-box-val" style="color:#C0392B">−₹693 Cr</div><div class="stat-box-chg chg-dn">Net seller · Cash + F&O</div></div>
+        <div class="stat-box"><div class="stat-box-label">DII Net</div><div class="stat-box-val" style="color:#E8B84B">₹2 Lakh</div><div class="stat-box-chg chg-ne">Smallest-ever buying day</div></div>
+        <div class="stat-box"><div class="stat-box-label">Combined</div><div class="stat-box-val">≈ Nil</div><div class="stat-box-chg chg-dn">Market running on sentiment</div></div>
+      </div>
+      <p class="panel-text">Today's institutional flow picture is unusual. FIIs flipped back to selling just <strong>one day after turning buyers</strong> — net outflow of ₹693 crore across cash, index, and stock futures. Even more notable: DIIs recorded their <strong>smallest-ever single-day buying at just ₹2 lakh</strong> — effectively zero.</p>
+      <p class="panel-text">This means the market is operating almost entirely on macro sentiment — the Iran deal and crude crash are doing the heavy lifting, not institutional conviction. Any reversal in sentiment could cause a quick pullback since there's no institutional cushion.</p>
+      <div class="quote-block">FII buying was positive but the <strong>quantum was very small</strong> yesterday. Today they're sellers again — this is not a sustained institutional reversal. Market will be stock-specific from here. — <strong>Anil Singhvi</strong></div>
+      <div class="strategy-block">
+        <div class="strategy-block-title">Flow Signal Reading</div>
+        <div class="strat-row"><span class="strat-key">FII signal</span><span class="strat-val" style="color:#ff8070">Inconsistent · Wait for trend</span></div>
+        <div class="strat-row"><span class="strat-key">DII signal</span><span class="strat-val" style="color:#ff8070">Near zero · No cushion</span></div>
+        <div class="strat-row"><span class="strat-key">Market driver</span><span class="strat-val" style="color:#E8B84B">Pure sentiment / macro</span></div>
+        <div class="strat-row"><span class="strat-key">Risk</span><span class="strat-val" style="color:#ff8070">Quick reversal if sentiment shifts</span></div>
+        <div class="strat-row"><span class="strat-key">Opportunity</span><span class="strat-val" style="color:#5edb97">Stock-specific plays</span></div>
+      </div>
+    `
+  },
+ 
+  levels:{
+    stripe:'#1A3A5C', eye:'TECHNICAL ANALYSIS · LEVELS', title:'Key Levels for Today\'s Session',
+    html:`
+      <p class="panel-text">Anil Singhvi notes Nifty has successfully defended <strong>23,800 for two consecutive sessions</strong> — that floor looks solid. The market has a positive bias but remains range-bound until the Iran deal is formally signed and Fed commentary is absorbed.</p>
+ 
+      <div style="margin:20px 0">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(12,12,15,0.4);text-transform:uppercase;margin-bottom:14px">NIFTY 50 · GIFT: 24,050</div>
+ 
+        <div class="level-row-vis">
+          <span class="level-tag">Strong Support</span>
+          <div class="level-line" style="background:linear-gradient(90deg,#1A7A4A,transparent);width:60%"></div>
+          <span class="level-num" style="color:#1A7A4A">23,815–23,915</span>
+        </div>
+        <div class="level-row-vis">
+          <span class="level-tag">Opening Watch</span>
+          <div class="level-line" style="background:#C8922A;width:72%"></div>
+          <span class="level-num" style="color:#C8922A">24,025</span>
+        </div>
+        <div class="level-row-vis">
+          <span class="level-tag">Resistance</span>
+          <div class="level-line" style="background:linear-gradient(90deg,#C0392B,transparent);width:80%"></div>
+          <span class="level-num" style="color:#C0392B">24,050–24,175</span>
+        </div>
+      </div>
+ 
+      <div style="margin:20px 0">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(12,12,15,0.4);text-transform:uppercase;margin-bottom:14px">BANK NIFTY · CMP: ~57,200</div>
+ 
+        <div class="level-row-vis">
+          <span class="level-tag">Support Zone</span>
+          <div class="level-line" style="background:linear-gradient(90deg,#1A7A4A,transparent);width:55%"></div>
+          <span class="level-num" style="color:#1A7A4A">56,825–57,075</span>
+        </div>
+        <div class="level-row-vis">
+          <span class="level-tag">Resistance</span>
+          <div class="level-line" style="background:linear-gradient(90deg,#C0392B,transparent);width:70%"></div>
+          <span class="level-num" style="color:#C0392B">57,600–57,800</span>
+        </div>
+        <div class="level-row-vis">
+          <span class="level-tag">Breakout Above</span>
+          <div class="level-line" style="background:linear-gradient(90deg,#9B59B6,transparent);width:80%"></div>
+          <span class="level-num" style="color:#9B59B6">57,800</span>
+        </div>
+      </div>
+ 
+      <div class="strategy-block">
+        <div class="strategy-block-title">Singhvi's Session Strategy</div>
+        <div class="strat-row"><span class="strat-key">Bias</span><span class="strat-val" style="color:#5edb97">Positive · Gradual drift higher</span></div>
+        <div class="strat-row"><span class="strat-key">Mid/Small caps</span><span class="strat-val">Stable · Momentum cooling</span></div>
+        <div class="strat-row"><span class="strat-key">Focus</span><span class="strat-val" style="color:#E8B84B">Stock-specific · Sector-specific</span></div>
+        <div class="strat-row"><span class="strat-key">Bank Nifty watch</span><span class="strat-val" style="color:#5edb97">Breakout above 57,800</span></div>
+      </div>
+    `
+  }
+};
+ 
+ 
+/* ════════════════
+   PANEL CONTROLS
+════════════════ */
+function openPanel(id){
+  const p = PANELS[id];
+  if(!p) return;
+  document.getElementById('panelStripe').style.background = p.stripe;
+  document.getElementById('panelEye').textContent = p.eye;
+  document.getElementById('panelEye').style.color = p.stripe;
+  document.getElementById('panelTitle').textContent = p.title;
+  document.getElementById('panelBody').innerHTML = p.html;
+  const ov = document.getElementById('panel-overlay');
+  ov.style.display = 'flex';
+  setTimeout(()=>ov.classList.add('active'),10);
+}
+ 
+function closePanel(e, force){
+  if(!force && e && e.target !== document.getElementById('panel-overlay')) return;
+  const ov = document.getElementById('panel-overlay');
+  ov.classList.remove('active');
+  setTimeout(()=>{ ov.style.display='none'; },300);
+}
+ 
+ 
+/* ════════════════
+   JOURNEY FLOW
+════════════════ */
+function startJourney(){
+  const landing = document.getElementById('screen-landing');
+  landing.classList.add('exit');
+ 
+  setTimeout(()=>{
+    landing.style.display = 'none';
+    const intro = document.getElementById('screen-intro');
+    intro.classList.add('active');
+    runIntro();
+  }, 800);
+}
+ 
+function runIntro(){
+  const lines = ['il0','il1','il2','il3','il4','il5'];
+  const delays = [0, 400, 1100, 1800, 2500, 3200];
+  const prog = document.getElementById('introProg');
+ 
+  lines.forEach((id, i) => {
+    setTimeout(()=>{
+      document.getElementById(id).classList.add('show');
+      prog.style.width = ((i+1)/lines.length * 100) + '%';
+    }, delays[i]);
+  });
+ 
+  // After all lines shown, transition to hub
+  setTimeout(()=>{
+    const intro = document.getElementById('screen-intro');
+    intro.classList.add('exit');
+    setTimeout(()=>{
+      intro.classList.remove('active');
+      intro.style.display = 'none';
+      showHub();
+    }, 600);
+  }, 4200);
+}
+ 
+function showHub(){
+  const hub = document.getElementById('screen-hub');
+  hub.classList.add('active');
+  hub.style.animation = 'fadeIn 0.7s ease';
+  // Animate nodes in
+  document.querySelectorAll('.hub-node').forEach((n,i)=>{
+    n.style.opacity = '0';
+    n.style.transition = 'opacity 0.4s ease';
+    setTimeout(()=>{ n.style.opacity='1'; }, 200 + i*120);
+  });
+  // Init quiz dots and first question
+  qInitDots();
+  qLoad();
+}
+ 
+ 
+/* ════════════════
+   QUIZ ENGINE
+════════════════ */
+const Qs = [
+  { cat:"CRUDE OIL", q:"Brent crude fell below what price today, and by approximately how much in a single session?",
+    opts:["Below $85, fell 2%","Below $80, fell 5%","Below $75, fell 8%","Below $90, fell 1%"], a:1,
+    exp:"Brent crude crashed below $80 — a 3.5-month low — dropping 5% in a single day as markets priced in the imminent lifting of Iranian oil sanctions." },
+  { cat:"GLOBAL MARKETS", q:"Which historic level did the Dow Jones Industrial Average cross for the very first time today?",
+    opts:["45,000","48,000","50,000","52,000"], a:3,
+    exp:"The Dow Jones closed above 52,000 for the first time ever, gaining 331 points and hitting intraday all-time highs on lower crude oil prices and Iran deal optimism." },
+  { cat:"IRAN DEAL", q:"Where is the formal Iran-US peace deal expected to be signed, and who will lead for the US?",
+    opts:["Washington DC, led by Trump","New York, led by Secretary of State","Geneva, led by JD Vance","Paris, led by G7 chair"], a:2,
+    exp:"The formal signing is expected in Geneva on Thursday or Friday, with Vice President JD Vance leading the signing for the United States." },
+  { cat:"INSTITUTIONAL FLOWS", q:"What is unusual about DII institutional flows today?",
+    opts:["DIIs bought a record ₹10,000 crore","DIIs turned sellers for the first time","DIIs recorded their smallest-ever buying day at just ₹2 lakh","DIIs matched FII selling exactly"], a:2,
+    exp:"DIIs recorded their smallest-ever single-day buying at just ₹2 lakh — effectively zero. Combined with FIIs selling ₹693 crore, institutions are virtually absent from the market today." },
+  { cat:"EXPERT VIEWS", q:"According to Anil Singhvi, what range could crude oil settle in if the Iran deal is comprehensive and permanent?",
+    opts:["$85–90","$80–82","$70–75","Below $60"], a:2,
+    exp:"Singhvi stated crude could comfortably settle in the $70–75 range if the deal permanently resolves the conflict. If minor disputes linger, the downside may be limited." },
+  { cat:"COMMODITY STRATEGY", q:"What is commodity expert Manoj Kumar Jain's most important warning about crude at current levels?",
+    opts:["Buy as much as possible — it's going to $60","Create fresh short positions immediately","Do NOT create fresh short positions — crude is oversold","Gold is better than silver today"], a:2,
+    exp:"Manoj Jain strongly warned against creating fresh short positions in crude at these oversold levels. The $75 support is key. He recommends buying at ₹7,120 with a ₹7,000 stop loss." },
+  { cat:"TECH & GLOBAL", q:"What tech company milestone did Ajay Bagga highlight during today's show?",
+    opts:["Apple crossed $4 trillion market cap","Space X overtook Amazon in market cap after rising 49% from IPO","Nvidia became the world's most valuable company","Tesla split its stock for the third time"], a:1,
+    exp:"Bagga noted that Space X — previously a loss-making company — surged 49% from its IPO price and overtook Amazon in market capitalization, despite Amazon generating $100 billion in annual cash flow." },
+  { cat:"DOMESTIC TRIGGER", q:"What is the BMC water advisory about and which sector does it negatively affect?",
+    opts:["Flood warnings affecting agriculture","Drought conditions affecting FMCG companies","Reservoir levels at 10% due to delayed monsoon — construction water supply halted, impacting Mumbai real estate","Power cuts due to water shortage affecting IT sector"], a:2,
+    exp:"The BMC issued a water advisory as delayed monsoons left Mumbai's reservoirs at just 10% capacity. Construction site water supply will be temporarily halted — a direct negative trigger for Mumbai-focused real estate developers like Godrej Properties, Lodha, and Kalpataru." }
+];
+ 
+let qCur=0, qScore=0, qDone=false, qStreak=0, qResults=[];
+ 
+function qInitDots(){
+  const wrap = document.getElementById('qDots');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  Qs.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.id='qdot'+i;
+    d.style.cssText='width:28px;height:6px;border-radius:3px;background:rgba(255,255,255,0.1);transition:all 0.4s ease;flex-shrink:0;';
+    wrap.appendChild(d);
+  });
+}
+ 
+function qUpdateDot(i, result){
+  const d=document.getElementById('qdot'+i);
+  if(!d) return;
+  d.style.background = result==='ok' ? '#1A7A4A' : result==='no' ? '#C0392B' : 'rgba(200,146,42,0.3)';
+  d.style.transform = 'scaleY(1.5)';
+  setTimeout(()=>{ d.style.transform='scaleY(1)'; }, 300);
+}
+ 
+function qLoad(){
+  const q=Qs[qCur];
+  if(document.getElementById('qBadge')) document.getElementById('qBadge').textContent = `Q${qCur+1} OF 8`;
+  if(document.getElementById('qCat')) document.getElementById('qCat').textContent = q.cat;
+  document.getElementById('qq').textContent = q.q;
+  document.getElementById('qp').style.width = (qCur/Qs.length*100)+'%';
+  document.getElementById('qfb').style.display='none';
+  document.getElementById('qnext').style.display='none';
+  // update streak display
+  const strEl=document.getElementById('qStreak');
+  if(strEl) strEl.textContent = qStreak>=2 ? '🔥 '+qStreak+' streak!' : '';
+  qDone=false;
+  // set current dot as active
+  const curDot=document.getElementById('qdot'+qCur);
+  if(curDot){ curDot.style.background='rgba(200,146,42,0.6)'; curDot.style.boxShadow='0 0 8px rgba(200,146,42,0.8)'; }
+  const g=document.getElementById('qo');
+  g.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='q-opt'; b.textContent=o;
+    // staggered entrance
+    b.style.opacity='0';b.style.transform='translateY(10px)';b.style.transition='opacity 0.3s ease, transform 0.3s ease';
+    setTimeout(()=>{ b.style.opacity='1'; b.style.transform='none'; }, 80+i*70);
+    b.onclick=()=>qPick(i);
+    g.appendChild(b);
+  });
+}
+ 
+function qPick(c){
+  if(qDone) return;
+  qDone=true;
+  const q=Qs[qCur];
+  const correct = c===q.a;
+  document.querySelectorAll('.q-opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a) b.classList.add('ok');
+    else if(i===c) b.classList.add('no');
+  });
+  const fb=document.getElementById('qfb');
+  if(correct){
+    qScore++; qStreak++;
+    document.getElementById('qsc').textContent=qScore;
+    fb.textContent='✅ Correct! '+q.exp;
+    fb.className='q-fb ok';
+    qUpdateDot(qCur,'ok');
+  } else {
+    qStreak=0;
+    fb.textContent='❌ '+q.exp;
+    fb.className='q-fb no';
+    qUpdateDot(qCur,'no');
+  }
+  qResults.push(correct);
+  fb.style.display='block';
+  // animate feedback in
+  fb.style.opacity='0'; fb.style.transform='translateY(6px)';
+  setTimeout(()=>{ fb.style.transition='opacity 0.3s,transform 0.3s'; fb.style.opacity='1'; fb.style.transform='none'; },10);
+  document.getElementById('qnext').style.display='inline-block';
+  // update streak label
+  const strEl=document.getElementById('qStreak');
+  if(strEl) strEl.textContent = qStreak>=2 ? '🔥 '+qStreak+' streak!' : '';
+}
+ 
+document.getElementById('qnext').onclick=()=>{ qCur++; if(qCur>=Qs.length) qEnd(); else qLoad(); };
+ 
+function launchConfetti(){
+  const wrap=document.getElementById('confettiWrap');
+  if(!wrap) return;
+  const colors=['#FFD700','#C8922A','#1A7A4A','#4A90D9','#BF5FFF','#FF6B35','#FFFFFF','#5edb97'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const left=Math.random()*100;
+    const size=6+Math.random()*8;
+    const delay=Math.random()*1.5;
+    const dur=2+Math.random()*2;
+    c.style.cssText=`left:${left}%;width:${size}px;height:${size}px;background:${color};animation-duration:${dur}s;animation-delay:${delay}s;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    wrap.appendChild(c);
+    setTimeout(()=>c.remove(), (delay+dur)*1000+500);
+  }
+}
+ 
+function animateScore(target){
+  const el=document.getElementById('qesc');
+  let n=0;
+  const step=()=>{
+    if(n<target){ n++; el.textContent=n; setTimeout(step,120); }
+    else{ el.textContent=target; }
+  };
+  setTimeout(step, 400);
+}
+ 
+function qEnd(){
+  document.getElementById('qArea2').style.display='none';
+  document.getElementById('qend').style.display='block';
+  document.getElementById('qp').style.width='100%';
+  // score count-up animation
+  animateScore(qScore);
+  // launch confetti if score ≥ 5
+  if(qScore>=5) launchConfetti();
+  // outstanding message
+  const pct=Math.round(qScore/Qs.length*100);
+  const outEl=document.getElementById('qOutstanding');
+  if(outEl){
+    if(pct>=88) outEl.textContent='Outstanding — Excellent focus and answers.';
+    else if(pct>=63) outEl.textContent='Well Done — Strong market awareness!';
+    else if(pct>=38) outEl.textContent='Good Effort — Keep watching Power Breakfast!';
+    else outEl.textContent='Keep Learning — Every session makes you sharper.';
+  }
+  const msgs=['📰 Tune in every morning to sharpen up. The market rewards the prepared!','📊 Solid start. A few more Power Breakfasts and you\'ll be market-ready.','📈 Strong showing. You\'ve got a real feel for today\'s key triggers.','🏆 Perfect score. The market has absolutely no secrets from you today!'];
+  document.getElementById('qemsg').textContent = pct>=88?msgs[3]:pct>=63?msgs[2]:pct>=38?msgs[1]:msgs[0];
+  // stagger dots to show final results
+  qResults.forEach((r,i)=>{ setTimeout(()=>qUpdateDot(i, r?'ok':'no'), i*80); });
+}
+ 
+function qRestart(){
+  qCur=0; qScore=0; qDone=false; qStreak=0; qResults=[];
+  document.getElementById('qsc').textContent=0;
+  document.getElementById('qend').style.display='none';
+  document.getElementById('qArea2').style.display='block';
+  document.getElementById('confettiWrap').innerHTML='';
+  qInitDots();
+  qLoad();
+}
+</script>
+</body>
+</html>
